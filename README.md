@@ -8,12 +8,41 @@ Bài kiểm tra môn **Máy học và ứng dụng**. Dự án dự đoán chấ
 
 ## 👥 Sinh viên thực hiện
 
-| STT | Họ và tên |
-|:-:|---|
-| 1 | Lại Đỗ Minh Quân |
-| 2 | Nguyễn Vũ Thanh |
-| 3 | Hồ Ấn Triệu |
-| 4 | Nguyễn Thị Thủy Tiên |
+| STT | Họ và tên | GitHub |
+|:-:|---|---|
+| 1 | Lại Đỗ Minh Quân | [@MinhQuan1411](https://github.com/MinhQuan1411) |
+| 2 | Nguyễn Vũ Thanh | [@JustStarbon112](https://github.com/JustStarbon112) |
+| 3 | Hồ Ấn Triệu | [@HoAnTrieu](https://github.com/HoAnTrieu) |
+| 4 | Nguyễn Thị Thủy Tiên | [@ohgum998-max](https://github.com/ohgum998-max) |
+
+## 🧩 Sơ đồ khối hệ thống
+
+```mermaid
+flowchart LR
+    X[("📊 robot_quality_dataset.xlsx<br/>500 mẫu · 6 cảm biến + Quality")]
+    E["🔍 Khai_pha_data.py<br/>khám phá dữ liệu (console)"]
+    subgraph APP["🖥️ app.py – Streamlit, 8 chức năng"]
+        C["🧹 Làm sạch<br/>drop_duplicates · dropna"] --> L["LabelEncoder<br/>Fail = 0 · Pass = 1"] --> S["Chia 80/20<br/>stratify · random_state=42"]
+        S --> LR["📈 Logistic Regression<br/>max_iter=1000"]
+        S --> RF["🌲 Random Forest<br/>100 cây"]
+        LR & RF --> M["Accuracy · Precision · Recall · F1<br/>ma trận nhầm lẫn"] --> CMP["⚖️ So sánh<br/>chọn mô hình tốt hơn"] --> P["🔮 Dự đoán mẫu mới<br/>nhãn + xác suất"]
+    end
+    X --> E
+    X --> C
+
+    classDef input fill:#E3F2FD,stroke:#1E88E5,stroke-width:2px,color:#0D47A1
+    classDef ctrl fill:#E8F5E9,stroke:#43A047,stroke-width:2px,color:#1B5E20
+    classDef comm fill:#FFF8E1,stroke:#F9A825,stroke-width:2px,color:#E65100
+    classDef proc fill:#EDE7F6,stroke:#5E35B1,stroke-width:2px,color:#311B92
+    classDef store fill:#E0F7FA,stroke:#00ACC1,stroke-width:2px,color:#006064
+    classDef out fill:#FFEBEE,stroke:#E53935,stroke-width:2px,color:#B71C1C
+    class X store
+    class E,C,L,S,LR,RF,M,CMP proc
+    class P out
+    style APP fill:#F8FAFC,stroke:#94A3B8,stroke-width:1px,stroke-dasharray:5 3,color:#334155
+```
+
+<sub>🟦 Đầu vào / cảm biến · 🟩 Vi điều khiển / bộ điều khiển · 🟨 Truyền thông · 🟪 Xử lý / AI · 🩵 Lưu trữ / Cloud · 🟥 Đầu ra / cơ cấu chấp hành</sub>
 
 ## 1. Dữ liệu – `robot_quality_dataset.xlsx`
 - **500 mẫu, 7 cột**: `Temperature` (°C), `Voltage` (V), `Current` (A), `Speed` (rpm), `Vibration` (mm/s), `Noise` (dB) và nhãn `Quality`.
