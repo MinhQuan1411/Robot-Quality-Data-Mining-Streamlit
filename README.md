@@ -6,6 +6,15 @@ Bài kiểm tra môn **Máy học và ứng dụng**. Dự án dự đoán chấ
 
 ---
 
+## 👥 Sinh viên thực hiện
+
+| STT | Họ và tên |
+|:-:|---|
+| 1 | Lại Đỗ Minh Quân |
+| 2 | Nguyễn Vũ Thanh |
+| 3 | Hồ Ấn Triệu |
+| 4 | Nguyễn Thị Thủy Tiên |
+
 ## 1. Dữ liệu – `robot_quality_dataset.xlsx`
 - **500 mẫu, 7 cột**: `Temperature` (°C), `Voltage` (V), `Current` (A), `Speed` (rpm), `Vibration` (mm/s), `Noise` (dB) và nhãn `Quality`.
 - Nhãn lệch lớp: **Fail 308 (61.6 %)**, **Pass 192 (38.4 %)**. Không có giá trị thiếu hay dòng trùng lặp.
@@ -71,6 +80,22 @@ python Khai_pha_data.py     # sửa đường dẫn file Excel ở đầu file t
 - Báo cáo `classification_report` cho cả hai lớp, ROC-AUC, PR-AUC. Chọn **ngưỡng xác suất** ưu tiên recall của lớp Fail.
 - Thêm **giải thích mô hình**: feature importance, permutation importance, SHAP, biểu đồ partial dependence. Kiểm tra và cảnh báo khi đầu vào nằm ngoài miền dữ liệu.
 - Mở rộng thành dashboard giám sát chất lượng theo thời gian thực: nhận dữ liệu cảm biến qua MQTT và lưu lịch sử dự đoán.
+
+## 🔐 Lỗ hổng còn tồn tại & hướng khắc phục (dành cho người tải về sử dụng)
+
+> Đánh giá tĩnh mã nguồn ngày 13/12/2026. Dự án phục vụ **học tập**, chưa được kiểm thử bảo mật để dùng trong môi trường thật. Nếu tải về sử dụng, hãy đọc bảng dưới và khắc phục các mục 🔴 trước khi triển khai.
+
+| # | Lỗ hổng | Vị trí | Mức | Rủi ro | Cách khắc phục |
+|:-:|---|---|:-:|---|---|
+| 1 | Streamlit lắng nghe trên mọi địa chỉ mạng | `streamlit run …` (mặc định) | 🟠 Trung bình | Ai cùng mạng LAN mở được địa chỉ *Network URL* là dùng được giao diện, không cần đăng nhập | Chạy `streamlit run app.py --server.address 127.0.0.1`; nếu cần chia sẻ, đặt sau reverse proxy có đăng nhập |
+| 2 | Mô hình dự đoán PASS/FAIL dùng để ra quyết định chất lượng | `app.py` | 🟠 Trung bình | Dữ liệu ít (tập test 100 mẫu) → dự đoán sai có thể cho qua robot lỗi | Chỉ dùng tham khảo; luôn kiểm tra thực tế trước khi ra quyết định |
+| 3 | Đường dẫn tuyệt đối viết cứng (`C:\…`) | `Khai_pha_data.py` | 🟡 Thấp | Chạy trên máy khác sẽ lỗi, hoặc ghi/ghi đè file vào thư mục ngoài ý muốn nếu thư mục đó tồn tại | Đổi sang đường dẫn tương đối theo thư mục dự án (`pathlib.Path(__file__).parent`) hoặc tham số dòng lệnh |
+| 4 | Thư viện không ghim phiên bản | `requirements.txt` | 🟡 Thấp | Cài vào thời điểm khác có thể kéo bản mới không tương thích hoặc bản đã bị lỗi bảo mật | Tạo môi trường ảo (`python -m venv .venv`), cài rồi `pip freeze > requirements.lock`; kiểm tra bằng `pip-audit` |
+
+### ✅ Checklist trước khi chạy
+
+- [ ] Chạy từ thư mục gốc repo (file `robot_quality_dataset.xlsx`).
+- [ ] Chạy Streamlit ở `127.0.0.1`.
 
 ---
 *Bài kiểm tra môn Máy học và ứng dụng · Python, pandas, scikit-learn, Streamlit, seaborn.*
